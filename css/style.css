@@ -627,13 +627,9 @@ nav .dropdown a {
   border-bottom: 1px dotted var(--base-color-white);
 }
 
-/* .sp-nav-img-margin_left{
+.sp-nav-img-margin_left{
   margin-right:4%;
 }
-
-.sp-nav-img-margin_right{
-  margin-left:4%;
-} */
 
 .sp-nav-h4{
   margin: 0 4%;
