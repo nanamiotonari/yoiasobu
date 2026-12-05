@@ -149,7 +149,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 
 /*ヘッダー部分(トップページ-ファーストビュー)*/
 .mv{
-	background-image:url(/img/main-visual-pc.gif);
+	background-image:url(/yoiasobu/img/main-visual-pc.gif);
 	background-size:contain;
 	background-position:center;
   background-attachment: fixed;
@@ -160,7 +160,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 @media (max-width: 767px) { 
 	.mv{
-	background-image:url(/img/main-visual-sp.gif);
+	background-image:url(/yoiasobu/img/main-visual-sp.gif);
   background-position:center;
   background-attachment:unset;
 	background-repeat: no-repeat;
@@ -185,7 +185,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
     justify-content:space-between;
 }
 .first-view_image-yurutano {
-    background-image: url(/img/yurutano-top.png);
+    background-image: url(/yoiasobu/img/yurutano-top.png);
     background-size: cover;
     background-position: top;
     background-attachment: fixed;
@@ -195,7 +195,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 
 .first-view_image-wakuwaku {
-    background-image: url(/img/wakuwaku-top.png);
+    background-image: url(/yoiasobu/img/wakuwaku-top.png);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -205,7 +205,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 
 .first-view_image-season {
-    background-image: url(/img/event-top.png);
+    background-image: url(/yoiasobu/img/event-top.png);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -216,7 +216,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 
 
 .marche-top-image{
-    background-image: url(/img/shopinfo-top.png);
+    background-image: url(/yoiasobu/img/shopinfo-top.png);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -226,7 +226,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 
 .first-view_image-access {
-    background-image: url(/img/access-top.png);
+    background-image: url(/yoiasobu/img/access-top.png);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -236,7 +236,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 
 .first-view_image-faq {
-    background-image: url(/img/faq-top.png);
+    background-image: url(/yoiasobu/img/faq-top.png);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -246,7 +246,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 
 .first-view_image-contact {
-    background-image:url(/img/contact-top.png);
+    background-image:url(/yoiasobu/img/contact-top.png);
 	  background-size:contain;
 	  background-position:center;
 	  height:400px;
