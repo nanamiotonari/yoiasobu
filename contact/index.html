@@ -1,0 +1,387 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お問い合わせ | ヨイアソブ</title>
+<link href="/css/reset.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--jQuery本体-->
+<script src="/js/jquery-1.11.2.min.js"></script>
+
+<!-- jQuery Validation Plugin -->
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+
+
+<!--ready関数-->
+<script>
+// navの表示・非表示
+$(document).ready(function () {
+  let start_position = 0,
+    window_position;
+  const nav = $("nav.header-inner");
+
+  $(window).scroll(function () {
+    window_position = $(window).scrollTop();
+    const navHeight = nav.outerHeight();
+
+    if (window_position <= start_position) {
+      nav.css("top", "0");
+    } else {
+      nav.css("top", -navHeight + "px");
+    }
+
+    start_position = window_position;
+  });
+
+  $(window).trigger("scroll");
+});
+
+
+// ハンバーガーメニュー　morph-script.js
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger-morph');
+  const nav = document.querySelector('.nav-morph');
+  
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    nav.classList.toggle('active');
+    
+    const isOpen = hamburger.classList.contains('active');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    nav.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // メニューリンクのホバーエフェクト用のイベントリスナー
+  const menuLinks = document.querySelectorAll('.nav-morph__link');
+  menuLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      link.querySelector('.nav-morph__text').style.transform = 'translateY(-100%)';
+      link.querySelector('.nav-morph__hover').style.transform = 'translateY(-100%)';
+    });
+    
+    link.addEventListener('mouseleave', () => {
+      link.querySelector('.nav-morph__text').style.transform = 'translateY(0)';
+      link.querySelector('.nav-morph__hover').style.transform = 'translateY(0)';
+    });
+  });
+});
+
+
+// When the browser is ready...
+  $(function() {
+    // validate
+    $("#contact").validate({
+        // Set the validation rules
+        rules: {
+            name: "required",
+            email: {
+                required: true,
+                email: true
+            },
+            message: "required",
+        },
+        // Specify the validation error messages
+        messages: {
+            name: "名前を入力してください",
+            email: "メールアドレスを入力してください",
+            message: "メッセージ内容を入力してください",
+        },
+        // submit handler
+        submitHandler: function(form) {
+          //form.submit();
+           $(".message").show();
+           $(".message").fadeOut(4500);
+        }
+    });
+  });
+
+$(function(){
+    const stalker = $("#js-stalker");
+    $(document).on("mousemove", function (e) {
+    // マウスの座標を取得
+    const x = e.clientX;
+    const y = e.clientY;
+    // ストーカーの位置を更新
+    stalker.css({
+      opacity: 1, // カーソルが画面内に入ったら不透明にする
+      transform: "translate(" + x + "px, " + y + "px)", // マウスの座標に移動
+    });
+  });    
+});
+
+$(function(){
+    const pageTop = $("#page-top");
+  pageTop.hide(); // 最初はボタンを非表示にする
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 100) { // 100pxスクロールしたら表示
+      pageTop.fadeIn(); // 100px以上スクロールしたらボタンをフェードイン
+    } else {
+      pageTop.fadeOut(); // 100px以下になったらボタンをフェードアウト
+    }
+  });
+  pageTop.click(function () {
+    $("body,html").animate(
+      {
+        scrollTop: 0, // 上から0pxの位置に戻る
+      },
+      1000 // 1000ミリ秒かけて戻る
+    );
+    return false;
+  });
+});
+
+$(document).ready(function(){
+    $('a[href^="#"]').on('click', function(event) {
+      var target = $(this.getAttribute('href'));
+      if(target.length) {
+        event.preventDefault();
+        $('html, body').stop().animate({
+          scrollTop: target.offset().top
+        }, 1000);
+      }
+    });
+});
+
+// ページ遷移のアニメーション
+$(function () {
+  setTimeout(function () {
+    $('body').addClass('page-loaded');
+  }, 100);
+
+  $('a[href]').on('click', function (event) {
+
+    var link = $(this).attr('href');
+
+    /* ページ内リンクは除外 */
+    if (
+      !link ||
+      link.startsWith('#') ||
+      link.startsWith('mailto:') ||
+      link.startsWith('tel:') ||
+      $(this).attr('target') === '_blank'
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    /* 円を広げる */
+    $('body').removeClass('page-loaded');
+    $('body').addClass('page-leaving');
+
+    /* アニメーション終了後に遷移 */
+    setTimeout(function () {
+      window.location.href = link;
+    }, 800);
+
+  });
+
+});
+
+</script>
+
+</head>
+
+<body class="circle before">
+  <div class="page-transition"></div>
+<div class="content">
+
+<header class="first-view_image-contact">
+        <div class="header-wrapper">
+            
+        </div>
+        <div class="sp-hamburger-menu">
+            <button class="hamburger-morph" aria-label="メニュー" aria-controls="morph-menu" aria-expanded="false">
+            <svg class="hamburger-morph__icon" width="48" height="48" viewBox="0 0 100 100">
+                <path class="hamburger-morph__line" d="M 20,29 H 80 C 80,29 94.5,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058" />
+                <path class="hamburger-morph__line" d="M 20,50 H 80" />
+                <path class="hamburger-morph__line" d="M 20,71 H 80 C 80,71 94.5,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942" />
+            </svg>
+            </button>
+            <div class="sp-nav-logo"><a href="/index.html"><img src="/img/logo_white_sp.webp" alt="ヨイアソブロゴ" width="100" ></a></div>
+            <nav id="morph-menu" class="nav-morph" aria-hidden="true">
+            <div class="sp-nav-logo"><a href="/index.html"><img src="/img/logo_white_sp.webp" alt="ヨイアソブロゴ" width="100" ></a></div>
+            <div class="nav-morph__wrapper">
+                <ul class="nav-morph__list">
+                <li class="nav-morph__item">
+                    <a href="#">
+                    <img src="/img/ticket.webp" alt="入場料500円チケット 今すぐ購入する" width="400" height="149.5" >
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <img class="nav-img-margin_left" src="/img/kirakira_green.webp" alt="" width="22" height="24">
+                    <h4>アクティビティ</h4>
+                    <img class="nav-img-margin_right" src="/img/kirakira_green.webp" alt="" width="22" height="24">
+                </li>       
+                <li class="nav-morph__item">
+                    <a href="/yurutano/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_purple.webp" alt="右矢印" width="30" height="30" >
+                        <h4>ゆるたの</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/wakuwaku/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_red.webp" alt="右矢印" width="30" height="30" >
+                        <h4>わくわく</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-line"></li>
+                <li class="nav-morph__item">
+                    <img class="sp-nav-img-margin_left" src="/img/kirakira_yellow.webp" alt="" width="22" height="24">
+                    <h4>シーズン</h4>
+                    <img class="nav-img-margin_right" src="/img/kirakira_yellow.webp" alt="" width="22" height="24">
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/event/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_green.webp" alt="右矢印" width="30" height="30">
+                        <h4>イベント</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/marche/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_yellow.webp" alt="右矢印" width="30" height="30">
+                        <h4>出店情報</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-line"></li>
+                <li class="nav-morph__item">
+                    <a href="/access/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_purple.webp" alt="右矢印" width="30" height="30">
+                        <h4>アクセス</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/faq/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_red.webp" alt="右矢印" width="30" height="30">
+                        <h4>よくある質問</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-banner-top-margin">
+                    <a href="#" class="nav-morph__link">
+                    <div>
+                        <img src="/img/instagram_banner.webp" alt="インスタグラムで見どころや出店スケジュールも発信中 インスタグラムを見る" width="400" height="175">
+                    </div>
+                    </a>
+                </li>
+                </ul>
+                <footer>
+                        <div class="footer-wrapper">
+                    <ul class="footer-nav">
+                    <li><a href="/contact/index.html">お問い合わせ</a></li>
+                    <li><a href="/privacypolicy/index.html">プライバシーポリシー</a></li>
+                    </ul>
+                    <div><img src="/img/footer_logo.webp" alt="ヨイアソブロゴ" width="305" height="106" ></div>
+                    <p>&copy;2026 ヨイアソブ</p>
+                    <p>主催 MIDNIGHTworks.inc</p>
+                    <p>&nbsp;</p>
+                </div>
+                </footer>
+            </div>
+            </nav>
+        </div>
+    </header> 
+    <nav class="header-inner">
+        <div class="header-logo">
+            <a href="/index.html"><img src="/img/header-pc-logo.webp" alt="ヨイアソブロゴ" width="202" height="70"></a>
+        </div>
+        
+        <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+                <button class="nav-link dropdown-button" aria-expanded="false" aria-controls="activity-menu">
+                    アクティビティ<svg class="nav-chevron"><use href="/img/nav-chevron.svg"/></svg>
+                </button>
+                <ul class="dropdown" id="activity-menu">
+                    <li><a href="/yurutano/index.html">ゆるたの</a></li>
+                    <li><a href="/wakuwaku/index.html">わくわく</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <button class="nav-link dropdown-button" aria-expanded="false" aria-controls="season-menu">
+                    シーズン<svg class="nav-chevron"><use href="/img/nav-chevron.svg"/></svg>
+                </button>
+                <ul class="dropdown" id="season-menu">
+                    <li><a href="/event/index.html">イベント</a></li>
+                    <li><a href="/marche/index.html">出店情報</a></li>
+                </ul>
+            </li>
+            <li><a href="/access/index.html">アクセス</a></li>
+            <li><a href="/faq/index.html">よくある質問</a></li>
+            <li><a class="nav-cta" href="#">チケット購入</a></li>
+
+        </ul>
+    </nav>
+
+<!--お問い合わせメイン-->
+
+<main id="contact-main" class="contact-wrapper">
+    <section>
+        <div class="contents-title">
+            <img class="h1_left" src="/img/kyatsu_yellow_left.webp" alt="character" width="80" height="45">
+                <h1>お問い合わせ</h1>
+            <img class="h1_right" src="/img/kyatsu_yellow.webp" alt="character" width="80" height="45">
+        </div>
+    </section>
+
+    <section class="contact-color">
+        <form id="contact">
+            <div class="contact-container">
+                    <h3>お名前</h3>
+                    <input type="text" name="name" placeholder="なまえ" class="contact-box" /><br />
+                    <h3>メールアドレス</h3>
+                    <input  type="email" name="email" placeholder="メールアドレス" class="contact-box" /><br />
+                    <h3>お問い合わせ内容</h3>
+                    <textarea type="text" name="message" placeholder="お問い合わせ内容" class="contact-box""></textarea><br />
+                    
+                    <button id="submit" type="submit" class="link-btn-contact btn-blue btn-whitetext">
+                        内容を送信
+                    </button>
+                    <div class="message_prebox">
+                        <div class="message">送信完了</div>
+                    </div>
+            </div>
+        </form>
+    </section>
+
+</main>
+
+
+<!--フッター-->
+<footer>
+	<div class="footer-wrapper">
+        <ul class="footer-nav">
+            <li><a href="/contact//index.html">お問い合わせ</a></li>
+            <li><a href="/privacypolicy/index.html">プライバシーポリシー</a></li>
+        </ul>
+        <div><img src="/img/footer_logo.webp" alt="ヨイアソブロゴ" width="305" height="106" ></div>
+        <p>&copy;2026 ヨイアソブ</p>
+        <p>主催 MIDNIGHTworks.inc</p>
+    </div>
+</footer>
+
+<div class="stalker" id="js-stalker">
+    <img src="/img/kyatsu_yellow_left.webp" alt="" width="60" height="52">
+</div>
+<div id="page-top">
+    <a href="#"><img src="/img/return-to-top.webp" alt="" width="80" height="80"></a>
+</div>
+</div>
+</body>
+</html>

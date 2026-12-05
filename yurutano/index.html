@@ -1,0 +1,606 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ゆるくてたのしい遊び | ヨイアソブ</title>
+<link href="/css/reset.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--jQuery本体-->
+<script src="/js/jquery-1.11.2.min.js"></script>
+
+<!--ready関数-->
+<script>
+
+// スムーズなページ内遷移
+$(document).ready(function(){
+    $('a[href^="#"]').on('click', function(event) {
+      var target = $(this.getAttribute('href'));
+      if(target.length) {
+        event.preventDefault();
+        $('html, body').stop().animate({
+          scrollTop: target.offset().top
+        }, 1000);
+      }
+    });
+});
+
+// navの表示・非表示
+$(document).ready(function () {
+  let start_position = 0,
+    window_position;
+  const nav = $("nav.header-inner");
+
+  $(window).scroll(function () {
+    window_position = $(window).scrollTop();
+    const navHeight = nav.outerHeight();
+
+    if (window_position <= start_position) {
+      nav.css("top", "0");
+    } else {
+      nav.css("top", -navHeight + "px");
+    }
+
+    start_position = window_position;
+  });
+
+  $(window).trigger("scroll");
+});
+
+
+// ハンバーガーメニュー　morph-script.js
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger-morph');
+  const nav = document.querySelector('.nav-morph');
+  
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    nav.classList.toggle('active');
+    
+    const isOpen = hamburger.classList.contains('active');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    nav.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // メニューリンクのホバーエフェクト用のイベントリスナー
+  const menuLinks = document.querySelectorAll('.nav-morph__link');
+  menuLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      link.querySelector('.nav-morph__text').style.transform = 'translateY(-100%)';
+      link.querySelector('.nav-morph__hover').style.transform = 'translateY(-100%)';
+    });
+    
+    link.addEventListener('mouseleave', () => {
+      link.querySelector('.nav-morph__text').style.transform = 'translateY(0)';
+      link.querySelector('.nav-morph__hover').style.transform = 'translateY(0)';
+    });
+  });
+});
+
+
+
+// アコーディオン
+$(function(){
+ $(".accordion__btn").on("click", function() {
+  var accordion = $(this).parent("li");
+  if(!accordion.hasClass("active")) {
+    $(".accordion > li").removeClass("active").find(".accordion__inner").css({height: 0});
+    accordion.addClass("active").find(".accordion__inner").css({height: accordion.find(".accordion__inner li").outerHeight(true)*accordion.find(".accordion__inner li").length});
+  } else {
+    accordion.removeClass("active").find(".accordion__inner").css({height: 0});
+  }
+});
+$(".accordion__inner a").on("click", function() {
+  event.preventDefault();
+  var link = $(this).attr('href');
+  $(".accordion > li").removeClass("active").find(".accordion__inner").css({height: 0});
+  setTimeout(function() {
+    location.href= link;
+  }, 600);
+});
+});
+
+// マウスストーカー
+$(function(){
+    const stalker = $("#js-stalker");
+    $(document).on("mousemove", function (e) {
+    // マウスの座標を取得
+    const x = e.clientX;
+    const y = e.clientY;
+    // ストーカーの位置を更新
+    stalker.css({
+      opacity: 1, // カーソルが画面内に入ったら不透明にする
+      transform: "translate(" + x + "px, " + y + "px)", // マウスの座標に移動
+    });
+  });    
+});
+
+// TOPへ戻るボタン
+$(function(){
+    const pageTop = $("#page-top");
+  pageTop.hide(); // 最初はボタンを非表示にする
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 100) { // 100pxスクロールしたら表示
+      pageTop.fadeIn(); // 100px以上スクロールしたらボタンをフェードイン
+    } else {
+      pageTop.fadeOut(); // 100px以下になったらボタンをフェードアウト
+    }
+  });
+  pageTop.click(function () {
+    $("body,html").animate(
+      {
+        scrollTop: 0, // 上から0pxの位置に戻る
+      },
+      1000 // 1000ミリ秒かけて戻る
+    );
+    return false;
+  });
+});
+
+
+// ページ遷移のアニメーション
+$(function () {
+  setTimeout(function () {
+    $('body').addClass('page-loaded');
+  }, 100);
+
+  $('a[href]').on('click', function (event) {
+
+    var link = $(this).attr('href');
+
+    /* ページ内リンクは除外 */
+    if (
+      !link ||
+      link.startsWith('#') ||
+      link.startsWith('mailto:') ||
+      link.startsWith('tel:') ||
+      $(this).attr('target') === '_blank'
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    /* 円を広げる */
+    $('body').removeClass('page-loaded');
+    $('body').addClass('page-leaving');
+
+    /* アニメーション終了後に遷移 */
+    setTimeout(function () {
+      window.location.href = link;
+    }, 800);
+
+  });
+
+});
+
+// 要素のフェードイン
+$(function () {
+  const fade_bottom = 50; // 画面下からどの位置でフェードさせるか(px)
+  const fade_move = 100;  // どのぐらい要素を動かすか(px)
+  const fade_time = 800;  // フェードの時間(ms)
+
+  // フェード前の状態
+  $(".scroll-fade-up").css({
+    opacity: 0,
+    transform: "translateY(" + fade_move + "px)",
+    transition: fade_time + "ms",
+  });
+
+  // スクロール・ロード時に実行
+  $(window).on("scroll load", function () {
+    const scroll_top = $(this).scrollTop();
+    const scroll_bottom = scroll_top + $(this).height();
+    const fade_position = scroll_bottom - fade_bottom;
+
+    $(".scroll-fade-up").each(function () {
+      const this_position = $(this).offset().top;
+
+      if (fade_position > this_position) {
+        // 画面内に入ったら表示
+        $(this).css({
+          opacity: 1,
+          transform: "translateY(0)",
+        });
+      } else {
+        // 画面外に出たら元に戻す
+        $(this).css({
+          opacity: 0,
+          transform: "translateY(" + fade_move + "px)",
+        });
+      }
+    });
+  });
+});
+
+</script>
+
+</head>
+
+<body class="circle before">
+    <div class="page-transition"></div>
+<div class="content">
+
+ <header class="first-view_image first-view_image-yurutano">
+        <div class="header-wrapper">
+            
+        </div>
+        <div class="sp-hamburger-menu">
+            <button class="hamburger-morph" aria-label="メニュー" aria-controls="morph-menu" aria-expanded="false">
+            <svg class="hamburger-morph__icon" width="48" height="48" viewBox="0 0 100 100">
+                <path class="hamburger-morph__line" d="M 20,29 H 80 C 80,29 94.5,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058" />
+                <path class="hamburger-morph__line" d="M 20,50 H 80" />
+                <path class="hamburger-morph__line" d="M 20,71 H 80 C 80,71 94.5,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942" />
+            </svg>
+            </button>
+            <div class="sp-nav-logo"><a href="/index.html"><img src="/img/logo_white_sp.webp" alt="ヨイアソブロゴ" width="100" ></a></div>
+            <nav id="morph-menu" class="nav-morph" aria-hidden="true">
+            <div class="sp-nav-logo"><a href="/index.html"><img src="/img/logo_white_sp.webp" alt="ヨイアソブロゴ" width="100" ></a></div>
+            <div class="nav-morph__wrapper">
+                <ul class="nav-morph__list">
+                <li class="nav-morph__item">
+                    <a href="#">
+                    <img src="/img/ticket.webp" alt="入場料500円チケット 今すぐ購入する" width="400" height="149.5" >
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <img class="nav-img-margin_left" src="/img/kirakira_green.webp" alt="" width="22" height="24">
+                    <h4>アクティビティ</h4>
+                    <img class="nav-img-margin_right" src="/img/kirakira_green.webp" alt="" width="22" height="24">
+                </li>       
+                <li class="nav-morph__item">
+                    <a href="/yurutano/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_purple.webp" alt="右矢印" width="30" height="30" >
+                        <h4>ゆるたの</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/wakuwaku/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_red.webp" alt="右矢印" width="30" height="30" >
+                        <h4>わくわく</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-line"></li>
+                <li class="nav-morph__item">
+                    <img class="sp-nav-img-margin_left" src="/img/kirakira_yellow.webp" alt="" width="22" height="24">
+                    <h4>シーズン</h4>
+                    <img class="nav-img-margin_right" src="/img/kirakira_yellow.webp" alt="" width="22" height="24">
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/event/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_green.webp" alt="右矢印" width="30" height="30">
+                        <h4>イベント</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/marche/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_yellow.webp" alt="右矢印" width="30" height="30">
+                        <h4>出店情報</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-line"></li>
+                <li class="nav-morph__item">
+                    <a href="/access/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_purple.webp" alt="右矢印" width="30" height="30">
+                        <h4>アクセス</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item">
+                    <a href="/faq/index.html" class="nav-morph__link">
+                    <div class="sp-nav-item">
+                        <img class="sp-nav-img-margin_left" src="/img/arrow-right_red.webp" alt="右矢印" width="30" height="30">
+                        <h4>よくある質問</h4>
+                    </div>
+                    </a>
+                </li>
+                <li class="nav-morph__item sp-nav-banner-top-margin">
+                    <a href="#" class="nav-morph__link">
+                    <div>
+                        <img src="/img/instagram_banner.webp" alt="インスタグラムで見どころや出店スケジュールも発信中 インスタグラムを見る" width="400" height="175">
+                    </div>
+                    </a>
+                </li>
+                </ul>
+                <footer>
+                        <div class="footer-wrapper">
+                    <ul class="footer-nav">
+                    <li><a href="/contact/index.html">お問い合わせ</a></li>
+                    <li><a href="/privacypolicy/index.html">プライバシーポリシー</a></li>
+                    </ul>
+                    <div><img src="/img/footer_logo.webp" alt="ヨイアソブロゴ" width="305" height="106" ></div>
+                    <p>&copy;2026 ヨイアソブ</p>
+                    <p>主催 MIDNIGHTworks.inc</p>
+                    <p>&nbsp;</p>
+                </div>
+                </footer>
+            </div>
+            </nav>
+        </div>
+        <div><img src="/img/nami.webp" alt="波の形をしている線" width="3939" height="251"></div>
+    </header> 
+    <nav class="header-inner">
+        <div class="header-logo">
+            <a href="/index.html"><img src="/img/header-pc-logo.webp" alt="ヨイアソブロゴ" width="202" height="70"></a>
+        </div>
+        
+        <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+                <button class="nav-link dropdown-button" aria-expanded="false" aria-controls="activity-menu">
+                    アクティビティ<svg class="nav-chevron"><use href="/img/nav-chevron.svg"/></svg>
+                </button>
+                <ul class="dropdown" id="activity-menu">
+                    <li><a href="/yurutano/index.html">ゆるたの</a></li>
+                    <li><a href="/wakuwaku/index.html">わくわく</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <button class="nav-link dropdown-button" aria-expanded="false" aria-controls="season-menu">
+                    シーズン<svg class="nav-chevron"><use href="/img/nav-chevron.svg"/></svg>
+                </button>
+                <ul class="dropdown" id="season-menu">
+                    <li><a href="/event/index.html">イベント</a></li>
+                    <li><a href="/marche/index.html">出店情報</a></li>
+                </ul>
+            </li>
+            <li><a href="/access/index.html">アクセス</a></li>
+            <li><a href="/faq/index.html">よくある質問</a></li>
+            <li><a class="nav-cta" href="#">チケット購入</a></li>
+
+        </ul>
+    </nav>
+
+<main>
+
+<!--章タイトル-->
+<section class="scroll-fade-up">
+ <div class="contents-title scroll-fade-up">
+    <div class="h1_left">
+        <img src="/img/koitsu_purple_left.webp" alt="こいつ" width="77" height="43">        
+    </div>
+        <h1>ゆるたの</h1>
+    <div class="h1_right">
+        <img src="/img/koitsu_purple.webp" alt="こいつ" width="77" height="43">        
+    </div>
+</div>
+</section>
+
+<!--コンテンツリンクPC版-->
+
+<section class="scroll-fade-up">
+<div class="contents-link">
+    
+    <div class="link-card">
+        <a href="#eiga">
+            <h3>ゆる映画</h3>
+            <img src="/img/contents-eiga.webp" alt="広い公園で映画を見ている子" width="240" height="240" >
+        </a>
+    </div>
+
+    <div class="link-card">
+         <a href="#doro">
+            <h3>泥だんご</h3>
+            <img src="/img/contents-doro.webp" alt="泥だんごを作る子" width="240" height="240">
+        </a>
+    </div>
+
+    <div class="link-card">
+         <a href="#lightart">
+            <h3>光るアート</h3>
+            <img src="/img/contents-art.webp" alt="光る絵を描く子" width="240" height="240">
+        </a>
+    </div>
+</div>
+</section>
+
+<!--コンテンツリンクスマホ版-->
+<section class="scroll-fade-up">
+<div class="p-contents-link  scroll-fade-up">
+    <div class="link-card">
+        <a href="#eiga">
+            <img src="/img/button-phone-eiga.webp" alt="広い公園で映画を見ている子" width="320" height="111" >
+        </a>
+        </div>
+
+    <div class="link-card">
+         <a href="#doro">
+            <img src="/img/button-phone-doro.webp" alt="泥だんごを作る子" width="320" height="111">
+         </a>
+    </div>
+
+    <div class="link-card">
+         <a href="#lightart">
+            <img src="/img/button-phone-art.webp" alt="光る絵を描く子" width="320" height="111">
+         </a>
+    </div>
+</div>
+</section>
+
+
+<!--テンプレート元/ゆる映画-->
+<section id="eiga" class="sub-section-area  scroll-fade-up">
+    <div class="contents-group">
+        <h2>ゆる映画</h2>
+        <img class="contents-round-top" src="/img/eigatop.webp" alt="夜の公園に浮かぶ巨大スクリーン"  width="800" height="460">
+        <div class="text">
+            <p>ゆるく夜風に吹かれながら、芝生に寝転んで映画を楽しむ夜。スクリーンに夢中になるのもいいし、隣の人とおしゃべりするのもいい。お酒やごはんを片手に、好きなスタイルで過ごしてください。映画館のように静かに、きちんと観なくても大丈夫。ここでは、映画も夜の時間も、ゆる〜く楽しむのが正解です。</p>
+        </div> 
+
+        <!--開催日程-->
+        <div class="schedule-container  scroll-fade-up">
+            <div class="schedule-text">
+                <h3>開催期間</h3>
+                <div class="schedule-pc-line"></div>
+                <p>2027年10月～11月の金曜日</p>
+            </div>
+
+            <div class="schedule-text">
+                <h3>開催時間</h3>
+                <div class="schedule-pc-line"></div>
+                <p>19：00 ～ 21：00</p>
+            </div>
+        </div>
+        
+        <div class="container  scroll-fade-up">
+        <h3>ちゃんと観なくても、ヨイ映画</h3>
+            <div class="container-left">
+            <img src="/img/eiga01.webp" alt="公園で寝ころびながら映画を見ている人々" width="320" height="320">
+            <p>夜風に吹かれながら、寝転んで映画を楽しむ夜。スクリーンに夢中になるのもいいし、隣の人とおしゃべりするのもいい。持ち込んだお酒やごはんを片手に、好きなスタイルで過ごしてください。映画館のように静かに、きちんと観なくても大丈夫。ここでは、映画も夜の時間も、ゆる〜く楽しむのが正解です。 </p>
+            </div>
+        </div>
+
+        <div class="container  scroll-fade-up">
+        <h3>途中で抜けても、寝ちゃってもヨイ</h3>
+            <div class="container-right">
+            <img src="/img/eiga02.webp" alt="公園でブランケットを羽織りながら映画を見ている人々" width="320" height="320">
+            <p>最初から最後まで観なくたって大丈夫。ちょっと席を離れて夜風にあたったり、持ち込んだおやつを食べたり、気づいたら眠っていたり。
+            楽しみ方は人それぞれ。自分のペースで、思い思いの時間をお過ごしください。途中離席・再入場OK 飲食物の持ち込みOK 寝転んでの鑑賞OK おしゃべりも、のんびり過ごすのもOK</p>
+            </div>
+        </div>
+        
+        <div class="container-center note  scroll-fade-up">
+            <h5>注意事項</h5>
+            <ul class="note-list">
+                <li>屋外上映のため、暖かい服装やブランケットの持参がおすすめです。</li>
+                <li>雨天・荒天時は中止となる場合があります。</li>
+                <li>周囲のお客様へのご配慮をお願いします。</li>
+                <li>ゴミは各自でお持ち帰りください。</li>
+                <li>公園内のルール・マナーを守ってお楽しみください。</li>
+            </ul>
+        </div>
+    </div>    
+</section>
+
+
+
+<!--どろ団子-->
+<section id="doro" class="sub-section-area-white ">
+<img src="/img/div_nami_top.webp" alt="波打つかざり">
+    <div class="contents-group  scroll-fade-up">
+        <h2>ゆるい泥だんご</h2>
+        <img class="contents-round-middle" src="/img/dorotop.webp" alt="つやのあるどろ団子が二つ並んでいる" width="800" height="460">
+        <div class="text">
+            <p>ゆるく夜風に吹かれながら、芝生に寝転んで映画を楽しむ夜。スクリーンに夢中になるのもいいし、隣の人とおしゃべりするのもいい。お酒やごはんを片手に、好きなスタイルで過ごしてください。映画館のように静かに、きちんと観なくても大丈夫。ここでは、映画も夜の時間も、ゆる〜く楽しむのが正解です。</p>
+        </div> 
+
+        <div class="container  scroll-fade-up">
+        <h3>磨けば磨くほど、愛おしくてヨイ。</h3>
+            <div class="container-left">
+            <img src="/img/doro01.webp" alt="夕暮れの公園でどろ団子を作る人々" width="320" height="320">
+            <p>夜風に吹かれながら、寝転んで映画を楽しむ夜。スクリーンに夢中になるのもいいし、隣の人とおしゃべりするのもいい。持ち込んだお酒やごはんを片手に、好きなスタイルで過ごしてください。映画館のように静かに、きちんと観なくても大丈夫。ここでは、映画も夜の時間も、ゆる〜く楽しむのが正解です。 </p>
+            </div>
+        </div>
+
+        <div class="container  scroll-fade-up">
+        <h3>スマホを置いて、土をこねる。そんな夜があってもヨイ。</h3>
+            <div class="container-right">
+            <img src="/img/doro02.webp" alt="丸いどろ団子を掲げる" width="320" height="320">
+            <p>普段はなかなか触れることのない土の感触。ひんやり、ざらざら、さらさら。手のひらから伝わる感覚に、なんだか気持ちまでゆるんでいく。友達と見せ合ったり、誰が一番ピカピカにできるか競ってみたり。もちろん、ひとりで黙々と磨くのも大歓迎。上手にできても、できなくても、それが今夜の思い出。大人の泥遊び、はじめてみませんか？</p>
+            </div>
+        </div>
+
+        
+        <div class="container-center note  scroll-fade-up">
+            <h5>注意事項</h5>
+            <ul class="note-list">
+                <li>参加自由・初心者大歓迎</li>
+                <li>道具や材料は会場でご用意</li>
+                <li>自分でつくった泥だんごはお持ち帰りOK</li>
+                <li>制作時間の目安：30〜60分</li>
+                <li>土や泥を使用するため、汚れてもよい服装がおすすめです。</li>
+                <li>手や服が汚れる場合があります。</li>
+                <li>材料がなくなり次第終了となる場合があります。</li>
+            </ul>
+        </div>
+    </div>
+    <img src="/img/div_nami_bottom.webp" alt="波打つかざり">
+</section>
+
+
+<!--光るアート-->
+<section id="lightart" class="sub-section-area  scroll-fade-up">
+    <div class="contents-group">
+        <h2>光るアート</h2>
+        <img class="contents-round-bottom" src="/img/lightarttop.webp" alt="公園の広場で蛍光塗料を使って思い思いに描く人々" width="800" height="460">
+        <div class="text">
+            <p>いつもの絵の具とはちょっと違う。蛍光カラーを使って、光るアートを楽しんでみませんか？
+                筆を走らせたり、指で色を広げたり、思いのままに描いてみたり。ブラックライトを当てると、描いた色が鮮やかに浮かび上がります。
+                上手に描く必要なんてありません。正解もルールもない、今夜だけの自由なアート時間です。</p>
+        </div> 
+
+        <div class="container  scroll-fade-up">
+        <h3>はみ出しても、混ざってもヨイ。</h3>
+            <div class="container-left">
+            <img src="/img/lightart01.webp" alt="ブラックライトで照らされ光る画材たち" width="320" height="320">
+            <p>好きな色を選んで、好きな場所に、好きなように。大胆に色を重ねても、点々と模様をつけても、ただ夢中で塗り広げてもOK。
+                普段はちょっと恥ずかしくてできないような表現も、夜の暗闇の中なら不思議と自由になれる。
+                誰かと一緒に描くのも、自分の世界に没頭するのもよし。気づけば、あなたもアーティストになっているかもしれません。 </p>
+            </div>
+        </div>
+
+        <div class="container  scroll-fade-up">
+        <h3>誰かと比べなくてもヨイ。</h3>
+            <div class="container-right">
+            <img src="/img/lightart02.webp" alt="光るアートの作品づくりで一人花の絵を描いている人" width="320" height="320">
+            <p>ブラックライトに照らされた色とりどりの作品。いつもの公園が、まるで別世界のギャラリーに変わります。
+                完成した作品を眺めたり、みんなの作品と並べてみたり。写真を撮れば、今夜だけの特別な思い出に。
+                絵心がなくても大丈夫。きれいに仕上がらなくても大丈夫。
+                大人だって、もっと自由に、もっと大胆に。今夜は思いきり色で遊んでみよう。</p>
+            </div>
+        </div>
+
+        
+        <div class="container-center note scroll-fade-up">
+            <h5>注意事項</h5>
+            <ul class="note-list">
+                <li>参加自由・初心者大歓迎</li>
+                <li>蛍光塗料や専用画材を使ったアート体験</li>
+                <li>キャンバスや専用素材に自由にペイント</li>
+                <li>塗料が服や手につく場合があります。汚れてもよい服装がおすすめです。</li>
+                <li>目や口に塗料が入らないようご注意ください。</li>
+                <li>ブラックライトを使用するため、光源を直接見つめないでください。</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+<!--フッター-->
+<footer>
+	<div class="footer-wrapper">
+        <ul class="footer-nav">
+            <li><a href="/contact/index.html">お問い合わせ</a></li>
+            <li><a href="/privacypolicy/index.html">プライバシーポリシー</a></li>
+        </ul>
+        <div><img src="/img/footer_logo.webp" alt="ヨイアソブロゴ" width="305" height="106" ></div>
+        <p>&copy;2026 ヨイアソブ</p>
+        <p>主催 MIDNIGHTworks.inc</p>
+    </div>
+</footer>
+
+<div class="stalker" id="js-stalker">
+    <img src="/img/kyatsu_yellow_left.webp" alt="" width="60" height="52">
+</div>
+<div id="page-top">
+    <a href="#"><img src="/img/return-to-top.webp" alt="トップに戻る" width="80" height="80"></a>
+</div>
+
+</div>
+</body>
+</html>
