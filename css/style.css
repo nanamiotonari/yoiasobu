@@ -160,7 +160,7 @@ header a:active{text-decoration: none;color: var(--main-color-yellow);}
 }
 @media (max-width: 767px) { 
 	.mv{
-	background-image:url(img/main-visual-sp.gif);
+	background-image:url(/yoiasobu/img/main-visual-sp.gif);
   background-position:center;
   background-attachment:unset;
 	background-repeat: no-repeat;
